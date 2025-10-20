@@ -1,0 +1,33 @@
+{
+  "name": "mundane-charts",
+  "version": "1.0.0",
+  "description": "A React charts library that's easy to implement. Seriously, very easy, customizable, and beginner-friendly.",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "charts",
+    "react",
+    "dashboard",
+    "mundane-charts"
+  ],
+  "author": "Your Name <your-email>",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@types/react": "^18.2.16",
+    "@types/react-dom": "^18.2.7",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}
