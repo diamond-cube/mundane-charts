@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.0] - 2025-11-06
+
+### Added
+
+- Introduced the `PieChart` component with interactive tooltips.
+- Supports custom colors, labels, and title.
+- Added smooth tooltip animation and improved hover positioning.
+
+---
+
 ## [1.1.0] - 2025-10-21
 
 ### Added
