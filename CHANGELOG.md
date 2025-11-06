@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.1] - 2025-11-06
+
+### Fixed
+
+- Restored default color palette when `colors={null}` is passed.
+- Improved fallback logic for partial or empty color arrays.
+
+---
+
 ## [1.2.0] - 2025-11-06
 
 ### Added

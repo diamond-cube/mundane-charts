@@ -12,7 +12,19 @@ export default function PieChart({
   data,
   title = "",
   labels,
-  colors = ["#4caf50", "#ff9800", "#2196f3", "#f44336"],
+  colors = [
+    "#ee6055",
+    "#60d394",
+    "#aaf683",
+    "#ffd97d",
+    "#ff9b85",
+    "#5aa9e6",
+    "#ffe45e",
+    "#4caf50",
+    "#ff9800",
+    "#2196f3",
+    "#f44336",
+  ],
   size = 200,
 }: PieChartProps) {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -42,11 +54,37 @@ export default function PieChart({
       "Z",
     ].join(" ");
 
+    const defaultColors = [
+      "#ee6055",
+      "#60d394",
+      "#aaf683",
+      "#ffd97d",
+      "#ff9b85",
+      "#5aa9e6",
+      "#ffe45e",
+      "#4caf50",
+      "#ff9800",
+      "#2196f3",
+      "#f44336",
+    ];
+
+    const calculatedColors = !colors
+      ? defaultColors
+      : colors.length < data.length
+      ? [
+          ...colors,
+          ...Array.from(
+            { length: data.length - colors.length },
+            (_, i) => `hsl(${(i * 360) / data.length}, 70%, 55%)`
+          ),
+        ]
+      : colors;
+
     return (
       <path
         key={i}
         d={pathData}
-        fill={colors[i % colors.length]}
+        fill={calculatedColors[i]}
         stroke="#fff"
         strokeWidth="1"
         onMouseMove={(e) => {
@@ -85,7 +123,7 @@ export default function PieChart({
 
       {hovered !== null && labels && data[hovered] !== undefined && (
         <div
-          key={hovered} // <-- ensures re-animation per slice
+          key={hovered}
           style={{
             position: "fixed",
             top: tooltipPos.y - 40,
