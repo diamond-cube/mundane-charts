@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/diamond-cube/mundane-charts/compare/v1.2.2...v1.3.0) (2026-03-16)
+
+
+### Features
+
+* convert `BarChart` to SVG and add tooltips ([351ce87](https://github.com/diamond-cube/mundane-charts/commit/351ce8734603e0f8df9b3023b4933506882083c4))
+
 # Changelog
 
 ## [1.2.2](https://github.com/diamond-cube/mundane-charts/compare/v1.2.1...v1.2.2) (2026-03-16)
