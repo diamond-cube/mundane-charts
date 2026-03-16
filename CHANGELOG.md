@@ -1,3 +1,16 @@
+# [1.3.0](https://github.com/diamond-cube/mundane-charts/compare/v1.2.2...v1.3.0) (2026-03-16)
+
+
+### Bug Fixes
+
+* retry npm publish ([77eb28f](https://github.com/diamond-cube/mundane-charts/commit/77eb28f88cca6074bff0ae24b2b5ef5cf2cb8a38))
+* trigger npm publish ([4e92aa1](https://github.com/diamond-cube/mundane-charts/commit/4e92aa1bafe23a528ac701ad6191272c06948785))
+
+
+### Features
+
+* convert `BarChart` to SVG and add tooltips ([351ce87](https://github.com/diamond-cube/mundane-charts/commit/351ce8734603e0f8df9b3023b4933506882083c4))
+
 ## [1.3.1](https://github.com/diamond-cube/mundane-charts/compare/v1.3.0...v1.3.1) (2026-03-16)
 
 
