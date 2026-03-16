@@ -8,6 +8,9 @@ interface BarChartProps {
   barWidth?: number;
   height?: number;
   gap?: number;
+  labelMaxLength?: number;
+  style?: React.CSSProperties;
+  className?: string;
 }
 
 export default function BarChart({
@@ -17,96 +20,95 @@ export default function BarChart({
   height = 150,
   barColor = "#4caf50",
   barWidth = 30,
-  gap = 5,
+  gap = 10,
+  labelMaxLength = 10,
+  style,
+  className,
 }: BarChartProps) {
-  const maxValue = Math.max(...data);
+  const maxValue = Math.max(...data, 1);
+
+  const layout = {
+    top: 20,
+    bottom: 25,
+  };
+
+  const chartWidth = data.length * (barWidth + gap);
+
+  const truncateLabel = (label: string) => {
+    if (label.length <= labelMaxLength) return label;
+    return label.slice(0, labelMaxLength) + "...";
+  };
+
+  const defaultContainerStyle: React.CSSProperties = {
+    fontFamily: "system-ui, Arial, sans-serif",
+    padding: "1.5rem",
+    textAlign: "center",
+    width: "100%",
+  };
 
   return (
-    <div
-      style={{
-        border: "1px solid lightgrey",
-        borderRadius: "10px",
-        fontFamily: "system-ui, Arial, sans-serif",
-        padding: "1.5rem",
-        boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
-        textAlign: "center",
-        background: "#fff",
-        maxWidth: "800px",
-        margin: "2rem auto",
-      }}
-    >
-      {/* Title area */}
-      <h3 style={{ color: "#333", marginBottom: "75px" }}>{title}</h3>
+    <div className={className} style={{ ...defaultContainerStyle, ...style }}>
+      {title && <h3 style={{ marginBottom: "40px", color: "currentColor" }}>{title}</h3>}
 
-      {/* Chart container */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "center",
-          alignItems: "flex-end",
-          gap: "18px",
-          height: `${height}px`,
-          padding: "0.5rem 0",
-          // borderBottom: "1px solid #ccc", // subtle axis line
-        }}
+      <svg
+        viewBox={`0 0 ${chartWidth} ${height + layout.top + layout.bottom}`}
+        width="100%"
+        height="auto"
       >
         {data.map((value, index) => {
           const barHeight = (value / maxValue) * height;
+
+          const x = index * (barWidth + gap);
+          const y = height - barHeight + layout.top;
+
+          const label = labels?.[index];
+          const displayLabel = label ? truncateLabel(label) : "";
+
+          const tooltip = label ? `${label}\nValue: ${value}` : `Value: ${value}`;
+
           return (
-            <div
-              key={index}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "flex-end",
-                width: "40px",
-                textAlign: "center",
-              }}
-            >
-              {/* Numeric value above the bar */}
-              <span
-                style={{
-                  marginBottom: "3px",
-                  fontSize: "0.8rem",
-                  color: "#333",
-                }}
+            <g key={index}>
+              {/* Value above bar */}
+              <text
+                x={x + barWidth / 2}
+                y={y - 5}
+                textAnchor="middle"
+                fontSize="10"
+                fill="currentColor"
               >
                 {value}
-              </span>
+              </text>
 
-              {/* Bar itself */}
-              <div
-                style={{
-                  height: `${barHeight}px`,
-                  width: "100%",
-                  backgroundColor: barColor,
-                  transition: "height 0.3s ease",
-                  borderRadius: "6px 6px 0 0",
-                  border: "1px solid rgba(0,0,0,0.1)",
-                }}
-              ></div>
-
-              {/* Label below the bar */}
-              <span
-                style={{
-                  marginTop: "3px",
-                  fontSize: "0.8rem",
-                  color: "#555",
-                  maxWidth: "50px",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-                title={labels && labels[index]} // hover shows full name
+              {/* Bar */}
+              <rect
+                x={x}
+                y={y}
+                width={barWidth}
+                height={barHeight}
+                fill={barColor}
+                rx={4}
+                style={{ cursor: "pointer" }}
               >
-                {labels && labels[index]}
-              </span>
-            </div>
+                <title>{tooltip}</title>
+              </rect>
+
+              {/* Label below */}
+              {label && (
+                <text
+                  x={x + barWidth / 2}
+                  y={height + layout.top + 15}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fill="currentColor"
+                >
+                  {displayLabel}
+                  <title>{label}</title>
+                </text>
+              )}
+            </g>
           );
         })}
-      </div>
+      </svg>
     </div>
   );
 }
