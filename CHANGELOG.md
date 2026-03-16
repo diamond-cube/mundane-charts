@@ -1,3 +1,10 @@
+## [1.2.2](https://github.com/diamond-cube/mundane-charts/compare/v1.2.1...v1.2.2) (2026-03-16)
+
+
+### Bug Fixes
+
+* **ci:** allow github actions to push releases ([caec690](https://github.com/diamond-cube/mundane-charts/commit/caec69092c5769ade33f6ca1aa8b146fe2df43d9))
+
 # Changelog
 
 ## [1.2.1] - 2025-11-06
