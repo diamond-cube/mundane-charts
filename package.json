@@ -11,6 +11,10 @@
       "require": "./dist/index.cjs"
     }
   },
+  "publishConfig": {
+    "provenance": true,
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts",
     "prepare": "npm run build"
