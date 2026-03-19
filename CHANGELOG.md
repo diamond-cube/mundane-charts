@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/diamond-cube/mundane-charts/compare/v1.3.1...v1.3.2) (2026-03-19)
+
+
+### Bug Fixes
+
+* removed `registy-url` ([0720f4e](https://github.com/diamond-cube/mundane-charts/commit/0720f4e3b3bc0a014bcc7daf517c7fdebba9520f))
+
 ## [1.3.1](https://github.com/diamond-cube/mundane-charts/compare/v1.3.0...v1.3.1) (2026-03-16)
 
 
