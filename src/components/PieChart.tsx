@@ -6,26 +6,32 @@ interface PieChartProps {
   labels?: string[];
   colors?: string[];
   size?: number;
+  style?: React.CSSProperties;
+  className?: string;
 }
+
+const DEFAULT_COLORS = [
+  "#ee6055",
+  "#60d394",
+  "#aaf683",
+  "#ffd97d",
+  "#ff9b85",
+  "#5aa9e6",
+  "#ffe45e",
+  "#4caf50",
+  "#ff9800",
+  "#2196f3",
+  "#f44336",
+];
 
 export default function PieChart({
   data,
   title = "",
   labels,
-  colors = [
-    "#ee6055",
-    "#60d394",
-    "#aaf683",
-    "#ffd97d",
-    "#ff9b85",
-    "#5aa9e6",
-    "#ffe45e",
-    "#4caf50",
-    "#ff9800",
-    "#2196f3",
-    "#f44336",
-  ],
+  colors = DEFAULT_COLORS,
   size = 200,
+  style,
+  className,
 }: PieChartProps) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -33,6 +39,18 @@ export default function PieChart({
   const total = data.reduce((a, b) => a + b, 0);
   const radius = size / 2 - 1;
   const center = radius;
+
+  const resolvedColors =
+    colors.length < data.length
+      ? [
+          ...colors,
+          ...Array.from(
+            { length: data.length - colors.length },
+            (_, i) => `hsl(${(i * 360) / data.length}, 70%, 55%)`,
+          ),
+        ]
+      : colors;
+
   let cumulative = 0;
 
   const slices = data.map((value, i) => {
@@ -54,58 +72,37 @@ export default function PieChart({
       "Z",
     ].join(" ");
 
-    const defaultColors = [
-      "#ee6055",
-      "#60d394",
-      "#aaf683",
-      "#ffd97d",
-      "#ff9b85",
-      "#5aa9e6",
-      "#ffe45e",
-      "#4caf50",
-      "#ff9800",
-      "#2196f3",
-      "#f44336",
-    ];
-
-    const calculatedColors = !colors
-      ? defaultColors
-      : colors.length < data.length
-      ? [
-          ...colors,
-          ...Array.from(
-            { length: data.length - colors.length },
-            (_, i) => `hsl(${(i * 360) / data.length}, 70%, 55%)`
-          ),
-        ]
-      : colors;
-
     return (
       <path
         key={i}
         d={pathData}
-        fill={calculatedColors[i]}
+        fill={resolvedColors[i]}
         stroke="#fff"
         strokeWidth="1"
+        style={{
+          transition: "opacity 0.2s ease",
+          opacity: hovered === null || hovered === i ? 1 : 0.4,
+          cursor: "pointer",
+        }}
         onMouseMove={(e) => {
           setHovered(i);
           setTooltipPos({ x: e.clientX, y: e.clientY });
         }}
         onMouseLeave={() => setHovered(null)}
-      ></path>
+      />
     );
   });
 
+  const defaultContainerStyle: React.CSSProperties = {
+    display: "inline-flex",
+    flexDirection: "column",
+    alignItems: "center",
+    fontFamily: "system-ui, sans-serif",
+    position: "relative",
+  };
+
   return (
-    <div
-      style={{
-        display: "inline-flex",
-        flexDirection: "column",
-        alignItems: "center",
-        fontFamily: "system-ui, sans-serif",
-        position: "relative",
-      }}
-    >
+    <div className={className} style={{ ...defaultContainerStyle, ...style }}>
       <svg
         width={size}
         height={size}
@@ -128,17 +125,15 @@ export default function PieChart({
             position: "fixed",
             top: tooltipPos.y - 40,
             left: tooltipPos.x,
-            transform: "translate(-50%, -100%) scale(1)",
+            transform: "translate(-50%, -100%)",
             background: "rgba(0, 0, 0, 0.8)",
             color: "#fff",
             padding: "0.4rem 0.6rem",
             borderRadius: "0.4rem",
             fontSize: "0.8rem",
             pointerEvents: "none",
-            opacity: 1,
-            transition: "opacity 0.25s ease, transform 0.25s ease",
-            animation: "popIn 0.2s ease",
             whiteSpace: "nowrap",
+            animation: "popIn 0.2s ease",
           }}
         >
           {labels[hovered]}: {data[hovered]} ({((data[hovered] / total) * 100).toFixed(1)}%)
