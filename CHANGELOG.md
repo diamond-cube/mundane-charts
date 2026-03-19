@@ -1,3 +1,10 @@
+## [1.3.3](https://github.com/diamond-cube/mundane-charts/compare/v1.3.2...v1.3.3) (2026-03-19)
+
+
+### Bug Fixes
+
+* trigger release ([086aedd](https://github.com/diamond-cube/mundane-charts/commit/086aeddd9b877e66c17a019ab80fd0dd61d0367a))
+
 ## [1.3.2](https://github.com/diamond-cube/mundane-charts/compare/v1.3.1...v1.3.2) (2026-03-19)
 
 
