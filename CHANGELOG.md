@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/diamond-cube/mundane-charts/compare/v1.3.5...v1.4.0) (2026-03-19)
+
+
+### Features
+
+* add `DonutChart` component ([8e49f34](https://github.com/diamond-cube/mundane-charts/commit/8e49f340ca0496f48e8e3e2ceb4e7c1a071853e0))
+
 ## [1.3.5](https://github.com/diamond-cube/mundane-charts/compare/v1.3.4...v1.3.5) (2026-03-19)
 
 
