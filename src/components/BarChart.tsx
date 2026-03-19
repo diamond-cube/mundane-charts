@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 interface BarChartProps {
   data: number[];
@@ -25,6 +25,8 @@ export default function BarChart({
   style,
   className,
 }: BarChartProps) {
+  const [hovered, setHovered] = useState<number | null>(null);
+
   const maxValue = Math.max(...data, 1);
 
   const layout = {
@@ -57,17 +59,24 @@ export default function BarChart({
       >
         {data.map((value, index) => {
           const barHeight = (value / maxValue) * height;
-
           const x = index * (barWidth + gap);
           const y = height - barHeight + layout.top;
-
           const label = labels?.[index];
           const displayLabel = label ? truncateLabel(label) : "";
-
           const tooltip = label ? `${label}\nValue: ${value}` : `Value: ${value}`;
+          const isActive = hovered === null || hovered === index;
 
           return (
-            <g key={index}>
+            <g
+              key={index}
+              style={{
+                opacity: isActive ? 1 : 0.3,
+                transition: "opacity 0.2s ease",
+                cursor: "pointer",
+              }}
+              onMouseEnter={() => setHovered(index)}
+              onMouseLeave={() => setHovered(null)}
+            >
               {/* Value above bar */}
               <text
                 x={x + barWidth / 2}
@@ -80,15 +89,7 @@ export default function BarChart({
               </text>
 
               {/* Bar */}
-              <rect
-                x={x}
-                y={y}
-                width={barWidth}
-                height={barHeight}
-                fill={barColor}
-                rx={4}
-                style={{ cursor: "pointer" }}
-              >
+              <rect x={x} y={y} width={barWidth} height={barHeight} fill={barColor} rx={4}>
                 <title>{tooltip}</title>
               </rect>
 
