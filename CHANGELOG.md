@@ -1,3 +1,10 @@
+## [1.3.5](https://github.com/diamond-cube/mundane-charts/compare/v1.3.4...v1.3.5) (2026-03-19)
+
+
+### Bug Fixes
+
+* add `git pull` before publishing to npm ([310f2af](https://github.com/diamond-cube/mundane-charts/commit/310f2af922dd61085ccd4116d97727222488bd34))
+
 ## [1.3.4](https://github.com/diamond-cube/mundane-charts/compare/v1.3.3...v1.3.4) (2026-03-19)
 
 
