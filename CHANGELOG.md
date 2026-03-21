@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/diamond-cube/mundane-charts/compare/v1.4.0...v1.4.1) (2026-03-21)
+
+
+### Bug Fixes
+
+* remove redundant default value for `title` prop ([41e5831](https://github.com/diamond-cube/mundane-charts/commit/41e5831d2a473f8e42c3f11b20b75651999ba7b1))
+
 # [1.4.0](https://github.com/diamond-cube/mundane-charts/compare/v1.3.5...v1.4.0) (2026-03-19)
 
 
