@@ -27,7 +27,7 @@ const DEFAULT_COLORS = [
 
 export default function DonutChart({
   data,
-  title = "",
+  title,
   labels,
   colors = DEFAULT_COLORS,
   size = 200,
