@@ -26,7 +26,7 @@ const DEFAULT_COLORS = [
 
 export default function PieChart({
   data,
-  title = "",
+  title,
   labels,
   colors = DEFAULT_COLORS,
   size = 200,
