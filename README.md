@@ -21,6 +21,7 @@ npm install mundane-charts
 - [BarChart](#barchart)
 - [PieChart](#piechart)
 - [DonutChart](#donutchart)
+- [Sparkline](#sparkline)
 
 ---
 
@@ -36,18 +37,18 @@ import { BarChart } from "mundane-charts";
 />;
 ```
 
-| Prop             | Type            | Default   | Description               |
-| ---------------- | --------------- | --------- | ------------------------- |
-| `data`           | `number[]`      | required  | Array of values to plot   |
-| `labels`         | `string[]`      | —         | Labels for each bar       |
-| `title`          | `string`        | —         | Chart title               |
-| `barColor`       | `string`        | `#4caf50` | Bar fill color            |
-| `barWidth`       | `number`        | `30`      | Width of each bar in px   |
-| `height`         | `number`        | `150`     | Chart height in px        |
-| `gap`            | `number`        | `10`      | Gap between bars in px    |
-| `labelMaxLength` | `number`        | `10`      | Truncates long labels     |
-| `style`          | `CSSProperties` | —         | Container style overrides |
-| `className`      | `string`        | —         | Container class name      |
+| Prop             | Type            | Default   | Required | Description               |
+| ---------------- | --------------- | --------- | -------- | ------------------------- |
+| `data`           | `number[]`      | —         | Yes      | Array of values to plot   |
+| `labels`         | `string[]`      | —         | —        | Labels for each bar       |
+| `title`          | `string`        | —         | —        | Chart title               |
+| `barColor`       | `string`        | `#4caf50` | —        | Bar fill color            |
+| `barWidth`       | `number`        | `30`      | —        | Width of each bar in px   |
+| `height`         | `number`        | `150`     | —        | Chart height in px        |
+| `gap`            | `number`        | `10`      | —        | Gap between bars in px    |
+| `labelMaxLength` | `number`        | `10`      | —        | Truncates long labels     |
+| `style`          | `CSSProperties` | —         | —        | Container style overrides |
+| `className`      | `string`        | —         | —        | Container class name      |
 
 ---
 
@@ -63,15 +64,15 @@ import { PieChart } from "mundane-charts";
 />;
 ```
 
-| Prop        | Type            | Default          | Description                   |
-| ----------- | --------------- | ---------------- | ----------------------------- |
-| `data`      | `number[]`      | required         | Array of values               |
-| `labels`    | `string[]`      | —                | Tooltip labels for each slice |
-| `title`     | `string`        | —                | Chart title                   |
-| `colors`    | `string[]`      | built-in palette | Slice colors                  |
-| `size`      | `number`        | `200`            | Diameter in px                |
-| `style`     | `CSSProperties` | —                | Container style overrides     |
-| `className` | `string`        | —                | Container class name          |
+| Prop        | Type            | Default          | Required | Description                   |
+| ----------- | --------------- | ---------------- | -------- | ----------------------------- |
+| `data`      | `number[]`      | —                | Yes      | Array of values               |
+| `labels`    | `string[]`      | —                | —        | Tooltip labels for each slice |
+| `title`     | `string`        | —                | —        | Chart title                   |
+| `colors`    | `string[]`      | built-in palette | —        | Slice colors                  |
+| `size`      | `number`        | `200`            | —        | Diameter in px                |
+| `style`     | `CSSProperties` | —                | —        | Container style overrides     |
+| `className` | `string`        | —                | —        | Container class name          |
 
 ---
 
@@ -87,16 +88,37 @@ import { DonutChart } from "mundane-charts";
 />;
 ```
 
-| Prop        | Type            | Default          | Description                                     |
-| ----------- | --------------- | ---------------- | ----------------------------------------------- |
-| `data`      | `number[]`      | required         | Array of values                                 |
-| `labels`    | `string[]`      | —                | Tooltip labels for each slice                   |
-| `title`     | `string`        | —                | Chart title                                     |
-| `colors`    | `string[]`      | built-in palette | Slice colors                                    |
-| `size`      | `number`        | `200`            | Diameter in px                                  |
-| `thickness` | `number`        | `0.4`            | Ring thickness, clamped between `0.1` and `0.6` |
-| `style`     | `CSSProperties` | —                | Container style overrides                       |
-| `className` | `string`        | —                | Container class name                            |
+| Prop        | Type            | Default          | Required | Description                                     |
+| ----------- | --------------- | ---------------- | -------- | ----------------------------------------------- |
+| `data`      | `number[]`      | —                | Yes      | Array of values                                 |
+| `labels`    | `string[]`      | —                | —        | Tooltip labels for each slice                   |
+| `title`     | `string`        | —                | —        | Chart title                                     |
+| `colors`    | `string[]`      | built-in palette | —        | Slice colors                                    |
+| `size`      | `number`        | `200`            | —        | Diameter in px                                  |
+| `thickness` | `number`        | `0.4`            | —        | Ring thickness, clamped between `0.1` and `0.6` |
+| `style`     | `CSSProperties` | —                | —        | Container style overrides                       |
+| `className` | `string`        | —                | —        | Container class name                            |
+
+---
+
+## Sparkline
+
+```tsx
+import { Sparkline } from "mundane-charts";
+
+<Sparkline data={[3, 7, 2, 9, 4, 6]} width={100} height={32} color="#4caf50" filled />;
+```
+
+| Prop          | Type            | Default   | Required | Description                                       |
+| ------------- | --------------- | --------- | -------- | ------------------------------------------------- |
+| `data`        | `number[]`      | —         | Yes      | Array of values to plot                           |
+| `width`       | `number`        | `100`     | —        | Width of the sparkline in px                      |
+| `height`      | `number`        | `32`      | —        | Height of the sparkline in px                     |
+| `color`       | `string`        | `#4caf50` | —        | Line color                                        |
+| `strokeWidth` | `number`        | `1.5`     | —        | Line thickness in px, clamped between `1` and `5` |
+| `filled`      | `boolean`       | `false`   | —        | Fills the area under the line with a faded color  |
+| `style`       | `CSSProperties` | —         | —        | Container style overrides                         |
+| `className`   | `string`        | —         | —        | Container class name                              |
 
 ---
 
