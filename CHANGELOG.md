@@ -1,3 +1,18 @@
+# Changelog
+
+# [1.5.0](https://github.com/diamond-cube/mundane-charts/compare/v1.4.1...v1.5.0) (2026-04-11)
+
+
+### Bug Fixes
+
+* allow semantic-release to commit `package-lock.json` ([e676ba9](https://github.com/diamond-cube/mundane-charts/commit/e676ba9e6f5361babce7f64fca22d4eb4e4cb1a3))
+* wire `GH_PAT` into checkout for semantic-release git push ([2eee8a5](https://github.com/diamond-cube/mundane-charts/commit/2eee8a5099fc6869d4e08000c398eaf5003da793))
+
+
+### Features
+
+* add Sparkline component ([d2a2411](https://github.com/diamond-cube/mundane-charts/commit/d2a24113ef23dc306a7e5e354e6fcc79a55d7a0d))
+
 ## [1.4.1](https://github.com/diamond-cube/mundane-charts/compare/v1.4.0...v1.4.1) (2026-03-21)
 
 ### Bug Fixes
