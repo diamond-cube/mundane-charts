@@ -2,6 +2,9 @@
 
 # [1.5.0](https://github.com/diamond-cube/mundane-charts/compare/v1.4.1...v1.5.0) (2026-04-11)
 
+### Features
+
+* add `Sparkline` component with optional filled area support ([d2a2411](https://github.com/diamond-cube/mundane-charts/commit/d2a24113ef23dc306a7e5e354e6fcc79a55d7a0d))
 
 ### Bug Fixes
 
