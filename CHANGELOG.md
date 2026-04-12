@@ -1,5 +1,12 @@
 # Changelog
 
+# [1.6.0](https://github.com/diamond-cube/mundane-charts/compare/v1.5.0...v1.6.0) (2026-04-12)
+
+
+### Features
+
+* add RadialProgress component ([b27b025](https://github.com/diamond-cube/mundane-charts/commit/b27b025f2b60af6ee151321af291d73976d3d99d))
+
 # [1.5.0](https://github.com/diamond-cube/mundane-charts/compare/v1.4.1...v1.5.0) (2026-04-11)
 
 ### Features
