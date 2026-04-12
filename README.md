@@ -22,6 +22,7 @@ npm install mundane-charts
 - [PieChart](#piechart)
 - [DonutChart](#donutchart)
 - [Sparkline](#sparkline)
+- [RadialProgress](#radialprogress)
 
 ---
 
@@ -106,7 +107,7 @@ import { DonutChart } from "mundane-charts";
 ```tsx
 import { Sparkline } from "mundane-charts";
 
-<Sparkline data={[3, 7, 2, 9, 4, 6]} width={100} height={32} color="#4caf50" filled />;
+<Sparkline data={[3, 7, 2, 9, 4, 6]} color="#4caf50" filled={true} />;
 ```
 
 | Prop          | Type            | Default   | Required | Description                                       |
@@ -119,6 +120,28 @@ import { Sparkline } from "mundane-charts";
 | `filled`      | `boolean`       | `false`   | —        | Fills the area under the line with a faded color  |
 | `style`       | `CSSProperties` | —         | —        | Container style overrides                         |
 | `className`   | `string`        | —         | —        | Container class name                              |
+
+---
+
+## RadialProgress
+
+```tsx
+import { RadialProgress } from "mundane-charts";
+
+<RadialProgress value={80} color="steelblue" />;
+```
+
+| Prop         | Type            | Default   | Required | Description                                               |
+| ------------ | --------------- | --------- | -------- | --------------------------------------------------------- |
+| `value`      | `number`        | —         | Yes      | Current progress value                                    |
+| `max`        | `number`        | `100`     | —        | Maximum progress value                                    |
+| `size`       | `number`        | `80`      | —        | Diameter of the circle in px                              |
+| `thickness`  | `number`        | `8`       | —        | Thickness of the progress ring in px                      |
+| `color`      | `string`        | `#4caf50` | —        | Progress arc color                                        |
+| `trackColor` | `string`        | —         | —        | Background ring color, defaults to `color` at 20% opacity |
+| `label`      | `string`        | —         | —        | Text displayed in the center of the ring                  |
+| `style`      | `CSSProperties` | —         | —        | Container style overrides                                 |
+| `className`  | `string`        | —         | —        | Container class name                                      |
 
 ---
 
