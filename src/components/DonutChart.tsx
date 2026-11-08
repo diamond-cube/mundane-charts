@@ -38,10 +38,24 @@ export default function DonutChart({
   const [hovered, setHovered] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const clampedThickness = Math.min(0.6, Math.max(0.1, thickness));
-  const total = data.reduce((a, b) => a + b, 0);
+  // Negative / non-finite values can't be drawn as slices, so treat them as 0.
+  const values = data.map((value) => (Number.isFinite(value) && value > 0 ? value : 0));
+  const total = values.reduce((a, b) => a + b, 0);
   const outerRadius = size / 2 - 1;
   const innerRadius = outerRadius * (1 - clampedThickness);
   const center = outerRadius;
+
+  // An SVG arc whose start and end points coincide is not drawn, so a full
+  // ring is built from two full circles (each made of two half-circle arcs);
+  // the even-odd fill rule cuts the inner circle out of the outer one.
+  const circlePath = (r: number) =>
+    [
+      `M ${center - r} ${center}`,
+      `A ${r} ${r} 0 1 1 ${center + r} ${center}`,
+      `A ${r} ${r} 0 1 1 ${center - r} ${center}`,
+      "Z",
+    ].join(" ");
+  const fullRingPath = `${circlePath(outerRadius)} ${circlePath(innerRadius)}`;
 
   const resolvedColors =
     colors.length < data.length
@@ -56,7 +70,9 @@ export default function DonutChart({
 
   let cumulative = 0;
 
-  const slices = data.map((value, i) => {
+  const slices = values.map((value, i) => {
+    if (value === 0) return null;
+
     const startAngle = (cumulative / total) * 2 * Math.PI;
     cumulative += value;
     const endAngle = (cumulative / total) * 2 * Math.PI;
@@ -75,19 +91,23 @@ export default function DonutChart({
     const ix2 = center + innerRadius * Math.cos(startAngle);
     const iy2 = center + innerRadius * Math.sin(startAngle);
 
-    const pathData = [
-      `M ${ox1} ${oy1}`,
-      `A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${ox2} ${oy2}`,
-      `L ${ix1} ${iy1}`,
-      `A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${ix2} ${iy2}`,
-      "Z",
-    ].join(" ");
+    const pathData =
+      value === total
+        ? fullRingPath
+        : [
+            `M ${ox1} ${oy1}`,
+            `A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${ox2} ${oy2}`,
+            `L ${ix1} ${iy1}`,
+            `A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${ix2} ${iy2}`,
+            "Z",
+          ].join(" ");
 
     return (
       <path
         key={i}
         d={pathData}
         fill={resolvedColors[i]}
+        fillRule="evenodd"
         stroke="#fff"
         strokeWidth="1"
         style={{
@@ -103,6 +123,9 @@ export default function DonutChart({
       />
     );
   });
+
+  const hoveredValue = hovered === null ? undefined : data[hovered];
+  const hoveredLabel = hovered === null ? undefined : labels?.[hovered];
 
   const defaultContainerStyle: React.CSSProperties = {
     display: "inline-flex",
@@ -123,12 +146,17 @@ export default function DonutChart({
           transition: "all 0.2s ease",
         }}
       >
-        {slices}
+        {total > 0 ? (
+          slices
+        ) : (
+          // Empty state: nothing to plot, show a faint placeholder ring.
+          <path d={fullRingPath} fill="currentColor" fillOpacity={0.1} fillRule="evenodd" />
+        )}
       </svg>
 
       {title && <h3 style={{ marginTop: "1rem" }}>{title}</h3>}
 
-      {hovered !== null && labels && data[hovered] !== undefined && (
+      {hoveredValue !== undefined && total > 0 && (
         <div
           key={hovered}
           style={{
@@ -143,10 +171,10 @@ export default function DonutChart({
             fontSize: "0.8rem",
             pointerEvents: "none",
             whiteSpace: "nowrap",
-            animation: "popIn 0.2s ease",
           }}
         >
-          {labels[hovered]}: {data[hovered]} ({((data[hovered] / total) * 100).toFixed(1)}%)
+          {hoveredLabel ? `${hoveredLabel}: ` : ""}
+          {hoveredValue} ({((hoveredValue / total) * 100).toFixed(1)}%)
         </div>
       )}
     </div>
