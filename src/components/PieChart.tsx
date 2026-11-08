@@ -36,9 +36,20 @@ export default function PieChart({
   const [hovered, setHovered] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  const total = data.reduce((a, b) => a + b, 0);
+  // Negative / non-finite values can't be drawn as slices, so treat them as 0.
+  const values = data.map((value) => (Number.isFinite(value) && value > 0 ? value : 0));
+  const total = values.reduce((a, b) => a + b, 0);
   const radius = size / 2 - 1;
   const center = radius;
+
+  // An SVG arc whose start and end points coincide is not drawn,
+  // so a full circle is built from two half-circle arcs.
+  const fullCirclePath = [
+    `M ${center - radius} ${center}`,
+    `A ${radius} ${radius} 0 1 1 ${center + radius} ${center}`,
+    `A ${radius} ${radius} 0 1 1 ${center - radius} ${center}`,
+    "Z",
+  ].join(" ");
 
   const resolvedColors =
     colors.length < data.length
@@ -53,7 +64,9 @@ export default function PieChart({
 
   let cumulative = 0;
 
-  const slices = data.map((value, i) => {
+  const slices = values.map((value, i) => {
+    if (value === 0) return null;
+
     const startAngle = (cumulative / total) * 2 * Math.PI;
     cumulative += value;
     const endAngle = (cumulative / total) * 2 * Math.PI;
@@ -65,12 +78,15 @@ export default function PieChart({
     const x2 = center + radius * Math.cos(endAngle);
     const y2 = center + radius * Math.sin(endAngle);
 
-    const pathData = [
-      `M ${center} ${center}`,
-      `L ${x1} ${y1}`,
-      `A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}`,
-      "Z",
-    ].join(" ");
+    const pathData =
+      value === total
+        ? fullCirclePath
+        : [
+            `M ${center} ${center}`,
+            `L ${x1} ${y1}`,
+            `A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}`,
+            "Z",
+          ].join(" ");
 
     return (
       <path
@@ -93,6 +109,9 @@ export default function PieChart({
     );
   });
 
+  const hoveredValue = hovered === null ? undefined : data[hovered];
+  const hoveredLabel = hovered === null ? undefined : labels?.[hovered];
+
   const defaultContainerStyle: React.CSSProperties = {
     display: "inline-flex",
     flexDirection: "column",
@@ -113,12 +132,17 @@ export default function PieChart({
           transition: "all 0.2s ease",
         }}
       >
-        {slices}
+        {total > 0 ? (
+          slices
+        ) : (
+          // Empty state: nothing to plot, show a faint placeholder circle.
+          <path d={fullCirclePath} fill="currentColor" fillOpacity={0.1} />
+        )}
       </svg>
 
       {title && <h3 style={{ marginTop: "1rem" }}>{title}</h3>}
 
-      {hovered !== null && labels && data[hovered] !== undefined && (
+      {hoveredValue !== undefined && total > 0 && (
         <div
           key={hovered}
           style={{
@@ -133,10 +157,10 @@ export default function PieChart({
             fontSize: "0.8rem",
             pointerEvents: "none",
             whiteSpace: "nowrap",
-            animation: "popIn 0.2s ease",
           }}
         >
-          {labels[hovered]}: {data[hovered]} ({((data[hovered] / total) * 100).toFixed(1)}%)
+          {hoveredLabel ? `${hoveredLabel}: ` : ""}
+          {hoveredValue} ({((hoveredValue / total) * 100).toFixed(1)}%)
         </div>
       )}
     </div>
