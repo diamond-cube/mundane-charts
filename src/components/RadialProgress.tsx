@@ -64,7 +64,7 @@ export default function RadialProgress({
       />
 
       {/* Center label */}
-      {!label && (
+      {label && (
         <text
           x={center}
           y={center}
